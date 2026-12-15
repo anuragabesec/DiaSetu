@@ -1,0 +1,78 @@
+{
+ "run_name": "main",
+ "out_dir": "/kaggle/working/kit/outputs",
+ "mock": false,
+ "llm": {
+  "base_url": "http://localhost:11434/v1",
+  "api_key": "EMPTY",
+  "model": "qwen2.5-7b-8k",
+  "max_tokens": 400,
+  "temperature": 0.2,
+  "concurrency": 8,
+  "timeout": 300
+ },
+ "models": {
+  "device": "cuda:0",
+  "embedder": "BAAI/bge-m3",
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "nli_verifier": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+  "nli_judge": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "mt": "facebook/nllb-200-distilled-600M",
+  "labse": "sentence-transformers/LaBSE"
+ },
+ "data": {
+  "seed": 13,
+  "use_pubmedqa": true,
+  "use_xling": true,
+  "n_medqa": 30,
+  "n_medmcqa": 30,
+  "ablation_subset": 30,
+  "exclude_pilot": true,
+  "pilot_n_medqa": 40,
+  "pilot_n_medmcqa": 40
+ },
+ "corpus": {
+  "pubmedqa_unlabeled": true,
+  "pubmedqa_artificial": true,
+  "medrag_textbooks": true,
+  "max_docs": 25000,
+  "chunk_words": 220
+ },
+ "retrieval": {
+  "k_final": 8,
+  "rrf_k": 60,
+  "ppr_alpha": 0.85,
+  "cov_tau": 0.6,
+  "max_expand": 2
+ },
+ "verify": {
+  "weights": [
+   0.4,
+   0.4,
+   0.2
+  ],
+  "tau_s": 0.5,
+  "T": 2,
+  "abstain_frac": 0.6
+ },
+ "render": {
+  "tau_x": 0.8,
+  "J": 2
+ },
+ "systems": [
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5"
+ ],
+ "ablations": [
+  "A_noGraph",
+  "B_noRerank",
+  "C_noVerify",
+  "D_noLock",
+  "E_noBT",
+  "F_noLiteracy"
+ ],
+ "latency_items": 20
+}

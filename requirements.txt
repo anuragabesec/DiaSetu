@@ -1,0 +1,15 @@
+sentence-transformers>=3.0
+transformers>=4.44
+datasets>=2.19
+sentencepiece
+protobuf
+rank_bm25
+sacrebleu
+bert-score
+textstat
+wordfreq
+networkx
+openai>=1.30
+scipy
+scikit-learn
+pandas

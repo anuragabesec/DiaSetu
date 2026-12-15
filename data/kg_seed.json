@@ -1,0 +1,1813 @@
+{
+ "version": "seed-0.1",
+ "note": "Seed graph for the DiaSetu experiments. Facts paraphrased from ADA Standards of Care 2026 and WHO documents; NOT yet clinician-reviewed.",
+ "sources": {
+  "ADA26-S2": "ADA Standards of Care in Diabetes-2026, Sec. 2: Diagnosis and Classification of Diabetes",
+  "ADA26-S3": "ADA Standards of Care in Diabetes-2026, Sec. 3: Prevention or Delay of Diabetes and Associated Comorbidities",
+  "ADA26-S5": "ADA Standards of Care in Diabetes-2026, Sec. 5: Facilitating Positive Health Behaviors and Well-being",
+  "ADA26-S6": "ADA Standards of Care in Diabetes-2026, Sec. 6: Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises",
+  "ADA26-S10": "ADA Standards of Care in Diabetes-2026, Sec. 10: Cardiovascular Disease and Risk Management",
+  "ADA26-S11": "ADA Standards of Care in Diabetes-2026, Sec. 11: Chronic Kidney Disease and Risk Management",
+  "ADA26-S12": "ADA Standards of Care in Diabetes-2026, Sec. 12: Retinopathy, Neuropathy, and Foot Care",
+  "ADA26-S15": "ADA Standards of Care in Diabetes-2026, Sec. 15: Management of Diabetes in Pregnancy",
+  "WHO11": "WHO 2011: Use of Glycated Haemoglobin (HbA1c) in the Diagnosis of Diabetes Mellitus",
+  "WHO16": "WHO 2016: Global Report on Diabetes"
+ },
+ "nodes": [
+  {
+   "id": "dm",
+   "type": "Condition",
+   "label_en": "diabetes",
+   "label_hi": "मधुमेह",
+   "label_hl": "sugar ki bimari",
+   "synonyms_en": [
+    "diabetes mellitus",
+    "high blood sugar disease"
+   ],
+   "gloss_en": "a long-term condition in which blood sugar stays higher than normal",
+   "gloss_hi": "ऐसी लंबी बीमारी जिसमें खून में शुगर सामान्य से ज़्यादा रहती है"
+  },
+  {
+   "id": "t1dm",
+   "type": "Condition",
+   "label_en": "type 1 diabetes",
+   "label_hi": "टाइप 1 मधुमेह",
+   "label_hl": "type 1 sugar",
+   "synonyms_en": [
+    "type 1 diabetes mellitus",
+    "insulin-dependent diabetes",
+    "t1dm",
+    "juvenile diabetes"
+   ],
+   "gloss_en": "diabetes caused by loss of the body's own insulin production",
+   "gloss_hi": "शरीर का अपना इंसुलिन बनना बंद होने से होने वाला मधुमेह"
+  },
+  {
+   "id": "t2dm",
+   "type": "Condition",
+   "label_en": "type 2 diabetes",
+   "label_hi": "टाइप 2 मधुमेह",
+   "label_hl": "type 2 sugar",
+   "synonyms_en": [
+    "type 2 diabetes mellitus",
+    "t2dm",
+    "non-insulin-dependent diabetes",
+    "adult-onset diabetes"
+   ],
+   "gloss_en": "the most common type, linked to insulin resistance",
+   "gloss_hi": "सबसे आम प्रकार, जिसमें शरीर इंसुलिन का ठीक से उपयोग नहीं करता"
+  },
+  {
+   "id": "gdm",
+   "type": "Condition",
+   "label_en": "gestational diabetes",
+   "label_hi": "गर्भावधि मधुमेह",
+   "label_hl": "pregnancy mein sugar",
+   "synonyms_en": [
+    "gestational diabetes mellitus",
+    "gdm",
+    "diabetes in pregnancy"
+   ],
+   "gloss_en": "diabetes first found during pregnancy",
+   "gloss_hi": "गर्भावस्था के दौरान पहली बार पाया गया मधुमेह"
+  },
+  {
+   "id": "pre",
+   "type": "Condition",
+   "label_en": "prediabetes",
+   "label_hi": "पूर्व-मधुमेह",
+   "label_hl": "pre-diabetes",
+   "synonyms_en": [
+    "pre-diabetes",
+    "impaired fasting glucose",
+    "impaired glucose tolerance",
+    "borderline diabetes",
+    "impaired fasting glycaemia"
+   ],
+   "gloss_en": "blood sugar higher than normal but not in the diabetes range",
+   "gloss_hi": "शुगर सामान्य से ज़्यादा, पर अभी मधुमेह की सीमा से कम"
+  },
+  {
+   "id": "hypo",
+   "type": "Condition",
+   "label_en": "hypoglycemia",
+   "label_hi": "हाइपोग्लाइसीमिया",
+   "label_hl": "sugar kam hona",
+   "synonyms_en": [
+    "low blood sugar",
+    "hypoglycaemia",
+    "low blood glucose"
+   ],
+   "gloss_en": "blood sugar that is too low",
+   "gloss_hi": "खून में शुगर का बहुत कम हो जाना"
+  },
+  {
+   "id": "dka",
+   "type": "Condition",
+   "label_en": "diabetic ketoacidosis",
+   "label_hi": "डायबिटिक कीटोएसिडोसिस",
+   "label_hl": "DKA",
+   "synonyms_en": [
+    "dka",
+    "ketoacidosis"
+   ],
+   "gloss_en": "a dangerous emergency caused by lack of insulin",
+   "gloss_hi": "इंसुलिन की कमी से होने वाली खतरनाक आपात स्थिति"
+  },
+  {
+   "id": "obesity",
+   "type": "RiskFactor",
+   "label_en": "overweight and obesity",
+   "label_hi": "मोटापा",
+   "label_hl": "motapa",
+   "synonyms_en": [
+    "obesity",
+    "overweight",
+    "excess weight",
+    "high bmi",
+    "body mass index"
+   ],
+   "gloss_en": "carrying more body weight than is healthy",
+   "gloss_hi": "स्वस्थ से ज़्यादा वज़न"
+  },
+  {
+   "id": "famhx",
+   "type": "RiskFactor",
+   "label_en": "family history of diabetes",
+   "label_hi": "मधुमेह का पारिवारिक इतिहास",
+   "label_hl": "parivar mein sugar",
+   "synonyms_en": [
+    "family history",
+    "first-degree relative with diabetes",
+    "parent with diabetes"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "inactivity",
+   "type": "RiskFactor",
+   "label_en": "physical inactivity",
+   "label_hi": "शारीरिक निष्क्रियता",
+   "label_hl": "kasrat na karna",
+   "synonyms_en": [
+    "sedentary lifestyle",
+    "lack of exercise",
+    "inactivity"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "age",
+   "type": "RiskFactor",
+   "label_en": "older age",
+   "label_hi": "बढ़ती उम्र",
+   "label_hl": "badhti umar",
+   "synonyms_en": [
+    "age",
+    "aging",
+    "older adults"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "gdmhx",
+   "type": "RiskFactor",
+   "label_en": "history of gestational diabetes",
+   "label_hi": "गर्भावधि मधुमेह का इतिहास",
+   "label_hl": "pehle pregnancy mein sugar",
+   "synonyms_en": [
+    "previous gestational diabetes"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "htn",
+   "type": "RiskFactor",
+   "label_en": "high blood pressure",
+   "label_hi": "उच्च रक्तचाप",
+   "label_hl": "high BP",
+   "synonyms_en": [
+    "hypertension",
+    "high bp",
+    "elevated blood pressure"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "lipids",
+   "type": "RiskFactor",
+   "label_en": "low HDL cholesterol or high triglycerides",
+   "label_hi": "कम एचडीएल या अधिक ट्राइग्लिसराइड",
+   "label_hl": "cholesterol gadbad",
+   "synonyms_en": [
+    "dyslipidemia",
+    "low hdl",
+    "high triglycerides"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "pcos",
+   "type": "RiskFactor",
+   "label_en": "polycystic ovary syndrome",
+   "label_hi": "पॉलीसिस्टिक ओवरी सिंड्रोम",
+   "label_hl": "PCOS",
+   "synonyms_en": [
+    "pcos",
+    "polycystic ovarian syndrome"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "asian",
+   "type": "RiskFactor",
+   "label_en": "South Asian or Asian ancestry",
+   "label_hi": "दक्षिण एशियाई मूल",
+   "label_hl": "Asian log",
+   "synonyms_en": [
+    "asian",
+    "south asian",
+    "indian ancestry",
+    "asian american"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "cvdhx",
+   "type": "RiskFactor",
+   "label_en": "history of cardiovascular disease",
+   "label_hi": "हृदय रोग का इतिहास",
+   "label_hl": "dil ki bimari ka itihas",
+   "synonyms_en": [
+    "history of heart disease"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "polyuria",
+   "type": "Symptom",
+   "label_en": "frequent urination",
+   "label_hi": "बार-बार पेशाब आना",
+   "label_hl": "baar baar peshab",
+   "synonyms_en": [
+    "polyuria",
+    "urinating often",
+    "frequent urination"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "polydipsia",
+   "type": "Symptom",
+   "label_en": "excessive thirst",
+   "label_hi": "बहुत प्यास लगना",
+   "label_hl": "bahut pyaas",
+   "synonyms_en": [
+    "polydipsia",
+    "increased thirst",
+    "excessive thirst"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "wtloss",
+   "type": "Symptom",
+   "label_en": "unexplained weight loss",
+   "label_hi": "बिना कारण वज़न घटना",
+   "label_hl": "vazan ghatna",
+   "synonyms_en": [
+    "unexplained weight loss",
+    "weight loss"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "blurred",
+   "type": "Symptom",
+   "label_en": "blurred vision",
+   "label_hi": "धुंधला दिखना",
+   "label_hl": "dhundhla dikhna",
+   "synonyms_en": [
+    "blurred vision",
+    "blurry vision"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "fatigue",
+   "type": "Symptom",
+   "label_en": "tiredness",
+   "label_hi": "थकान",
+   "label_hl": "thakaan",
+   "synonyms_en": [
+    "fatigue",
+    "tiredness"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "slowheal",
+   "type": "Symptom",
+   "label_en": "slow-healing sores",
+   "label_hi": "घाव का देर से भरना",
+   "label_hl": "ghaav der se bharna",
+   "synonyms_en": [
+    "slow healing",
+    "slow-healing wounds"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "retino",
+   "type": "Complication",
+   "label_en": "diabetic retinopathy",
+   "label_hi": "डायबिटिक रेटिनोपैथी",
+   "label_hl": "aankh ke parde ko nuksan",
+   "synonyms_en": [
+    "retinopathy",
+    "eye damage",
+    "diabetic eye disease"
+   ],
+   "gloss_en": "damage to the back of the eye caused by diabetes",
+   "gloss_hi": "मधुमेह से आँख के पर्दे को होने वाला नुकसान"
+  },
+  {
+   "id": "ckd",
+   "type": "Complication",
+   "label_en": "diabetic kidney disease",
+   "label_hi": "मधुमेह जनित गुर्दा रोग",
+   "label_hl": "kidney kharab hona",
+   "synonyms_en": [
+    "nephropathy",
+    "kidney disease",
+    "chronic kidney disease",
+    "diabetic nephropathy"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "neuro",
+   "type": "Complication",
+   "label_en": "diabetic neuropathy",
+   "label_hi": "डायबिटिक न्यूरोपैथी",
+   "label_hl": "pairon mein sunnapan",
+   "synonyms_en": [
+    "neuropathy",
+    "nerve damage",
+    "peripheral neuropathy"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "footulcer",
+   "type": "Complication",
+   "label_en": "diabetic foot ulcer",
+   "label_hi": "मधुमेह से पैर का घाव",
+   "label_hl": "pair ka ghaav",
+   "synonyms_en": [
+    "foot ulcer",
+    "foot ulcers",
+    "amputation"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "cvd",
+   "type": "Complication",
+   "label_en": "heart disease and stroke",
+   "label_hi": "हृदय रोग और स्ट्रोक",
+   "label_hl": "dil ki bimari, stroke",
+   "synonyms_en": [
+    "cardiovascular disease",
+    "heart attack",
+    "stroke",
+    "heart disease"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "a1c",
+   "type": "DiagnosticTest",
+   "label_en": "HbA1c test",
+   "label_hi": "एचबीए1सी जाँच",
+   "label_hl": "HbA1c test",
+   "synonyms_en": [
+    "hba1c",
+    "a1c",
+    "glycated hemoglobin",
+    "glycated haemoglobin",
+    "glycosylated hemoglobin",
+    "hemoglobin a1c"
+   ],
+   "gloss_en": "a blood test that shows average blood sugar over the past 2 to 3 months",
+   "gloss_hi": "खून की जाँच जो पिछले 2 से 3 महीनों की औसत शुगर बताती है"
+  },
+  {
+   "id": "fpg",
+   "type": "DiagnosticTest",
+   "label_en": "fasting plasma glucose test",
+   "label_hi": "खाली पेट प्लाज़्मा ग्लूकोज़ जाँच",
+   "label_hl": "khali pet sugar test",
+   "synonyms_en": [
+    "fasting plasma glucose",
+    "fasting blood sugar",
+    "fasting glucose",
+    "fpg"
+   ],
+   "gloss_en": "blood sugar measured after at least 8 hours without food",
+   "gloss_hi": "कम से कम 8 घंटे बिना खाए मापी गई शुगर"
+  },
+  {
+   "id": "ogtt",
+   "type": "DiagnosticTest",
+   "label_en": "oral glucose tolerance test",
+   "label_hi": "मौखिक ग्लूकोज़ सहनशीलता जाँच",
+   "label_hl": "glucose peekar test",
+   "synonyms_en": [
+    "ogtt",
+    "glucose tolerance test",
+    "2-hour plasma glucose",
+    "75-g ogtt"
+   ],
+   "gloss_en": "blood sugar measured 2 hours after drinking 75 g of glucose",
+   "gloss_hi": "75 ग्राम ग्लूकोज़ पीने के 2 घंटे बाद मापी गई शुगर"
+  },
+  {
+   "id": "rpg",
+   "type": "DiagnosticTest",
+   "label_en": "random plasma glucose test",
+   "label_hi": "किसी भी समय की शुगर जाँच",
+   "label_hl": "random sugar test",
+   "synonyms_en": [
+    "random plasma glucose",
+    "random blood sugar",
+    "random glucose"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "uacr",
+   "type": "DiagnosticTest",
+   "label_en": "urine albumin and eGFR tests",
+   "label_hi": "पेशाब में एल्ब्यूमिन और ईजीएफआर जाँच",
+   "label_hl": "kidney test",
+   "synonyms_en": [
+    "urine albumin",
+    "uacr",
+    "egfr",
+    "albuminuria",
+    "kidney function test"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "eyeexam",
+   "type": "DiagnosticTest",
+   "label_en": "dilated eye examination",
+   "label_hi": "आँखों की विस्तृत जाँच",
+   "label_hl": "aankh ki jaanch",
+   "synonyms_en": [
+    "eye exam",
+    "retinal exam",
+    "dilated eye exam",
+    "fundus examination"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "footexam",
+   "type": "DiagnosticTest",
+   "label_en": "foot examination",
+   "label_hi": "पैरों की जाँच",
+   "label_hl": "pair ki jaanch",
+   "synonyms_en": [
+    "foot exam",
+    "foot examination",
+    "monofilament test"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "activity",
+   "type": "LifestyleFactor",
+   "label_en": "physical activity",
+   "label_hi": "शारीरिक गतिविधि",
+   "label_hl": "roz chalna, vyayam",
+   "synonyms_en": [
+    "exercise",
+    "physical activity",
+    "walking",
+    "aerobic activity"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "wtloss_i",
+   "type": "LifestyleFactor",
+   "label_en": "weight loss",
+   "label_hi": "वज़न कम करना",
+   "label_hl": "vazan kam karna",
+   "synonyms_en": [
+    "losing weight",
+    "weight reduction",
+    "weight management"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "diet",
+   "type": "LifestyleFactor",
+   "label_en": "healthy eating pattern",
+   "label_hi": "संतुलित आहार",
+   "label_hl": "santulit khana",
+   "synonyms_en": [
+    "healthy diet",
+    "diet",
+    "nutrition",
+    "eating pattern",
+    "medical nutrition therapy"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "smoking",
+   "type": "LifestyleFactor",
+   "label_en": "tobacco use",
+   "label_hi": "तंबाकू सेवन",
+   "label_hl": "tambaku",
+   "synonyms_en": [
+    "smoking",
+    "tobacco",
+    "cigarettes"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "dsmes",
+   "type": "LifestyleFactor",
+   "label_en": "diabetes self-management education",
+   "label_hi": "मधुमेह स्व-प्रबंधन शिक्षा",
+   "label_hl": "sugar ki dekhbhal seekhna",
+   "synonyms_en": [
+    "dsmes",
+    "self-management education",
+    "diabetes education"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "rf_hypo",
+   "type": "RedFlag",
+   "label_en": "signs of low blood sugar (shaking, sweating, confusion)",
+   "label_hi": "कम शुगर के लक्षण (काँपना, पसीना, भ्रम)",
+   "label_hl": "sugar kam hone ke lakshan",
+   "synonyms_en": [
+    "shakiness",
+    "sweating",
+    "confusion",
+    "hypoglycemia symptoms"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "rf_severe_hypo",
+   "type": "RedFlag",
+   "label_en": "severe low blood sugar needing help from another person",
+   "label_hi": "गंभीर हाइपोग्लाइसीमिया",
+   "label_hl": "behoshi, daura",
+   "synonyms_en": [
+    "unconsciousness",
+    "seizure",
+    "severe hypoglycemia",
+    "passing out"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "rf_dka",
+   "type": "RedFlag",
+   "label_en": "signs of diabetic ketoacidosis (vomiting, abdominal pain, fast breathing)",
+   "label_hi": "डीकेए के लक्षण (उल्टी, पेट दर्द, तेज़ साँस)",
+   "label_hl": "ulti, pet dard, tez saans",
+   "synonyms_en": [
+    "vomiting",
+    "abdominal pain",
+    "fruity breath",
+    "rapid breathing",
+    "ketones"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "rf_foot",
+   "type": "RedFlag",
+   "label_en": "foot wound that is not healing or looks infected",
+   "label_hi": "पैर का संक्रमित या न भरने वाला घाव",
+   "label_hl": "pair ka ghaav na bharna",
+   "synonyms_en": [
+    "foot infection",
+    "non-healing foot wound",
+    "gangrene"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "preg",
+   "type": "Population",
+   "label_en": "pregnant people",
+   "label_hi": "गर्भवती महिलाएँ",
+   "label_hl": "pregnant mahilaayein",
+   "synonyms_en": [
+    "pregnancy",
+    "pregnant women",
+    "pregnant"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "asian_adults",
+   "type": "Population",
+   "label_en": "Asian adults",
+   "label_hi": "एशियाई वयस्क",
+   "label_hl": "Asian log",
+   "synonyms_en": [
+    "asian americans",
+    "asian adults"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "adults",
+   "type": "Population",
+   "label_en": "adults",
+   "label_hi": "वयस्क",
+   "label_hl": "bade log",
+   "synonyms_en": [
+    "all adults",
+    "adults"
+   ],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "th_a1c_dm",
+   "type": "Threshold",
+   "label_en": "HbA1c of 6.5% or higher",
+   "label_hi": "HbA1c 6.5% या उससे अधिक",
+   "label_hl": "HbA1c of 6.5% or higher",
+   "synonyms_en": [],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "th_a1c_pre",
+   "type": "Threshold",
+   "label_en": "HbA1c of 5.7% to 6.4%",
+   "label_hi": "HbA1c 5.7% से 6.4%",
+   "label_hl": "HbA1c of 5.7% to 6.4%",
+   "synonyms_en": [],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "th_fpg_dm",
+   "type": "Threshold",
+   "label_en": "fasting plasma glucose of 126 mg/dL (7.0 mmol/L) or higher",
+   "label_hi": "खाली पेट शुगर 126 mg/dL (7.0 mmol/L) या अधिक",
+   "label_hl": "fasting plasma glucose of 126 mg/dL (7.0 mmol/L) or higher",
+   "synonyms_en": [],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "th_fpg_pre",
+   "type": "Threshold",
+   "label_en": "fasting plasma glucose of 100 to 125 mg/dL (5.6 to 6.9 mmol/L)",
+   "label_hi": "खाली पेट शुगर 100 से 125 mg/dL",
+   "label_hl": "fasting plasma glucose of 100 to 125 mg/dL (5.6 to 6.9 mmol/L)",
+   "synonyms_en": [],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "th_ogtt_dm",
+   "type": "Threshold",
+   "label_en": "2-hour plasma glucose of 200 mg/dL (11.1 mmol/L) or higher during a 75-g OGTT",
+   "label_hi": "OGTT में 2 घंटे की शुगर 200 mg/dL या अधिक",
+   "label_hl": "2-hour plasma glucose of 200 mg/dL (11.1 mmol/L) or higher during a 75-g OGTT",
+   "synonyms_en": [],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "th_ogtt_pre",
+   "type": "Threshold",
+   "label_en": "2-hour plasma glucose of 140 to 199 mg/dL (7.8 to 11.0 mmol/L) during a 75-g OGTT",
+   "label_hi": "OGTT में 2 घंटे की शुगर 140 से 199 mg/dL",
+   "label_hl": "2-hour plasma glucose of 140 to 199 mg/dL (7.8 to 11.0 mmol/L) during a 75-g OGTT",
+   "synonyms_en": [],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "th_rpg_dm",
+   "type": "Threshold",
+   "label_en": "random plasma glucose of 200 mg/dL (11.1 mmol/L) or higher with classic symptoms",
+   "label_hi": "लक्षणों के साथ किसी भी समय की शुगर 200 mg/dL या अधिक",
+   "label_hl": "random plasma glucose of 200 mg/dL (11.1 mmol/L) or higher with classic symptoms",
+   "synonyms_en": [],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "th_hypo1",
+   "type": "Threshold",
+   "label_en": "glucose below 70 mg/dL (3.9 mmol/L) is level 1 hypoglycemia",
+   "label_hi": "70 mg/dL से कम शुगर (स्तर 1 हाइपोग्लाइसीमिया)",
+   "label_hl": "glucose below 70 mg/dL (3.9 mmol/L) is level 1 hypoglycemia",
+   "synonyms_en": [],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "th_hypo2",
+   "type": "Threshold",
+   "label_en": "glucose below 54 mg/dL (3.0 mmol/L) is level 2 hypoglycemia",
+   "label_hi": "54 mg/dL से कम शुगर (स्तर 2 हाइपोग्लाइसीमिया)",
+   "label_hl": "glucose below 54 mg/dL (3.0 mmol/L) is level 2 hypoglycemia",
+   "synonyms_en": [],
+   "gloss_en": "",
+   "gloss_hi": ""
+  },
+  {
+   "id": "th_a1c_goal",
+   "type": "Threshold",
+   "label_en": "an HbA1c goal below 7% is appropriate for many nonpregnant adults with diabetes",
+   "label_hi": "कई वयस्कों के लिए HbA1c लक्ष्य 7% से कम",
+   "label_hl": "an HbA1c goal below 7% is appropriate for many nonpregnant adults with diabetes",
+   "synonyms_en": [],
+   "gloss_en": "",
+   "gloss_hi": ""
+  }
+ ],
+ "edges": [
+  {
+   "h": "t1dm",
+   "r": "isA",
+   "t": "dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Type 1 diabetes is a type of diabetes.",
+   "text_hi": "टाइप 1 मधुमेह → मधुमेह"
+  },
+  {
+   "h": "t2dm",
+   "r": "isA",
+   "t": "dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Type 2 diabetes is a type of diabetes.",
+   "text_hi": "टाइप 2 मधुमेह → मधुमेह"
+  },
+  {
+   "h": "gdm",
+   "r": "isA",
+   "t": "dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Gestational diabetes is a type of diabetes.",
+   "text_hi": "गर्भावधि मधुमेह → मधुमेह"
+  },
+  {
+   "h": "obesity",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Overweight and obesity is a risk factor for type 2 diabetes.",
+   "text_hi": "मोटापा → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "famhx",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Family history of diabetes is a risk factor for type 2 diabetes.",
+   "text_hi": "मधुमेह का पारिवारिक इतिहास → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "inactivity",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Physical inactivity is a risk factor for type 2 diabetes.",
+   "text_hi": "शारीरिक निष्क्रियता → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "age",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Older age is a risk factor for type 2 diabetes.",
+   "text_hi": "बढ़ती उम्र → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "gdmhx",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "History of gestational diabetes is a risk factor for type 2 diabetes.",
+   "text_hi": "गर्भावधि मधुमेह का इतिहास → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "htn",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "High blood pressure is a risk factor for type 2 diabetes.",
+   "text_hi": "उच्च रक्तचाप → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "lipids",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Low HDL cholesterol or high triglycerides is a risk factor for type 2 diabetes.",
+   "text_hi": "कम एचडीएल या अधिक ट्राइग्लिसराइड → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "pcos",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Polycystic ovary syndrome is a risk factor for type 2 diabetes.",
+   "text_hi": "पॉलीसिस्टिक ओवरी सिंड्रोम → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "asian",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "South Asian or Asian ancestry is a risk factor for type 2 diabetes.",
+   "text_hi": "दक्षिण एशियाई मूल → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "cvdhx",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "History of cardiovascular disease is a risk factor for type 2 diabetes.",
+   "text_hi": "हृदय रोग का इतिहास → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "pre",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Prediabetes is a risk factor for type 2 diabetes.",
+   "text_hi": "पूर्व-मधुमेह → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "smoking",
+   "r": "riskFactorFor",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S5"
+   ],
+   "reviewed": false,
+   "text_en": "Tobacco use is a risk factor for type 2 diabetes.",
+   "text_hi": "तंबाकू सेवन → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "obesity",
+   "r": "riskFactorFor",
+   "t": "gdm",
+   "sources": [
+    "ADA26-S15"
+   ],
+   "reviewed": false,
+   "text_en": "Overweight and obesity is a risk factor for gestational diabetes.",
+   "text_hi": "मोटापा → गर्भावधि मधुमेह"
+  },
+  {
+   "h": "pre",
+   "r": "mayProgressTo",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S3",
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Prediabetes may progress to type 2 diabetes.",
+   "text_hi": "पूर्व-मधुमेह → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "gdm",
+   "r": "mayProgressTo",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S15",
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "People who had gestational diabetes have a higher lifelong risk of type 2 diabetes.",
+   "text_hi": "गर्भावधि मधुमेह → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "dm",
+   "r": "presentsWith",
+   "t": "polyuria",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can cause frequent urination.",
+   "text_hi": "मधुमेह → बार-बार पेशाब आना"
+  },
+  {
+   "h": "dm",
+   "r": "presentsWith",
+   "t": "polydipsia",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can cause excessive thirst.",
+   "text_hi": "मधुमेह → बहुत प्यास लगना"
+  },
+  {
+   "h": "dm",
+   "r": "presentsWith",
+   "t": "wtloss",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can cause unexplained weight loss.",
+   "text_hi": "मधुमेह → बिना कारण वज़न घटना"
+  },
+  {
+   "h": "dm",
+   "r": "presentsWith",
+   "t": "blurred",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can cause blurred vision.",
+   "text_hi": "मधुमेह → धुंधला दिखना"
+  },
+  {
+   "h": "dm",
+   "r": "presentsWith",
+   "t": "fatigue",
+   "sources": [
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can cause tiredness.",
+   "text_hi": "मधुमेह → थकान"
+  },
+  {
+   "h": "dm",
+   "r": "presentsWith",
+   "t": "slowheal",
+   "sources": [
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can cause slow-healing sores.",
+   "text_hi": "मधुमेह → घाव का देर से भरना"
+  },
+  {
+   "h": "dm",
+   "r": "mayLeadTo",
+   "t": "retino",
+   "sources": [
+    "ADA26-S10",
+    "ADA26-S11",
+    "ADA26-S12",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can lead to diabetic retinopathy.",
+   "text_hi": "मधुमेह → डायबिटिक रेटिनोपैथी"
+  },
+  {
+   "h": "dm",
+   "r": "mayLeadTo",
+   "t": "ckd",
+   "sources": [
+    "ADA26-S10",
+    "ADA26-S11",
+    "ADA26-S12",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can lead to diabetic kidney disease.",
+   "text_hi": "मधुमेह → मधुमेह जनित गुर्दा रोग"
+  },
+  {
+   "h": "dm",
+   "r": "mayLeadTo",
+   "t": "neuro",
+   "sources": [
+    "ADA26-S10",
+    "ADA26-S11",
+    "ADA26-S12",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can lead to diabetic neuropathy.",
+   "text_hi": "मधुमेह → डायबिटिक न्यूरोपैथी"
+  },
+  {
+   "h": "dm",
+   "r": "mayLeadTo",
+   "t": "cvd",
+   "sources": [
+    "ADA26-S10",
+    "ADA26-S11",
+    "ADA26-S12",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can lead to heart disease and stroke.",
+   "text_hi": "मधुमेह → हृदय रोग और स्ट्रोक"
+  },
+  {
+   "h": "dm",
+   "r": "mayLeadTo",
+   "t": "footulcer",
+   "sources": [
+    "ADA26-S10",
+    "ADA26-S11",
+    "ADA26-S12",
+    "WHO16"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can lead to diabetic foot ulcer.",
+   "text_hi": "मधुमेह → मधुमेह से पैर का घाव"
+  },
+  {
+   "h": "neuro",
+   "r": "mayLeadTo",
+   "t": "footulcer",
+   "sources": [
+    "ADA26-S12"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetic neuropathy can lead to diabetic foot ulcer.",
+   "text_hi": "डायबिटिक न्यूरोपैथी → मधुमेह से पैर का घाव"
+  },
+  {
+   "h": "dm",
+   "r": "diagnosedBy",
+   "t": "a1c",
+   "sources": [
+    "ADA26-S2",
+    "WHO11"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can be diagnosed with HbA1c test.",
+   "text_hi": "मधुमेह → एचबीए1सी जाँच"
+  },
+  {
+   "h": "dm",
+   "r": "diagnosedBy",
+   "t": "fpg",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can be diagnosed with fasting plasma glucose test.",
+   "text_hi": "मधुमेह → खाली पेट प्लाज़्मा ग्लूकोज़ जाँच"
+  },
+  {
+   "h": "dm",
+   "r": "diagnosedBy",
+   "t": "ogtt",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can be diagnosed with oral glucose tolerance test.",
+   "text_hi": "मधुमेह → मौखिक ग्लूकोज़ सहनशीलता जाँच"
+  },
+  {
+   "h": "dm",
+   "r": "diagnosedBy",
+   "t": "rpg",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetes can be diagnosed with random plasma glucose test.",
+   "text_hi": "मधुमेह → किसी भी समय की शुगर जाँच"
+  },
+  {
+   "h": "pre",
+   "r": "diagnosedBy",
+   "t": "a1c",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Prediabetes can be diagnosed with HbA1c test.",
+   "text_hi": "पूर्व-मधुमेह → एचबीए1सी जाँच"
+  },
+  {
+   "h": "pre",
+   "r": "diagnosedBy",
+   "t": "fpg",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Prediabetes can be diagnosed with fasting plasma glucose test.",
+   "text_hi": "पूर्व-मधुमेह → खाली पेट प्लाज़्मा ग्लूकोज़ जाँच"
+  },
+  {
+   "h": "pre",
+   "r": "diagnosedBy",
+   "t": "ogtt",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Prediabetes can be diagnosed with oral glucose tolerance test.",
+   "text_hi": "पूर्व-मधुमेह → मौखिक ग्लूकोज़ सहनशीलता जाँच"
+  },
+  {
+   "h": "gdm",
+   "r": "diagnosedBy",
+   "t": "ogtt",
+   "sources": [
+    "ADA26-S15"
+   ],
+   "reviewed": false,
+   "text_en": "Pregnant people not previously diagnosed are tested for gestational diabetes at 24-28 weeks of gestation.",
+   "text_hi": "गर्भावधि मधुमेह → मौखिक ग्लूकोज़ सहनशीलता जाँच"
+  },
+  {
+   "h": "a1c",
+   "r": "hasThreshold",
+   "t": "th_a1c_dm",
+   "sources": [
+    "ADA26-S2",
+    "WHO11"
+   ],
+   "reviewed": false,
+   "text_en": "Guideline cut-off for the HbA1c test: HbA1c of 6.5% or higher.",
+   "text_hi": "एचबीए1सी जाँच → HbA1c 6.5% या उससे अधिक"
+  },
+  {
+   "h": "th_a1c_dm",
+   "r": "indicates",
+   "t": "dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "An HbA1c of 6.5% or higher indicates diabetes.",
+   "text_hi": "HbA1c 6.5% या उससे अधिक → मधुमेह"
+  },
+  {
+   "h": "a1c",
+   "r": "hasThreshold",
+   "t": "th_a1c_pre",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Guideline cut-off for the HbA1c test: HbA1c of 5.7% to 6.4%.",
+   "text_hi": "एचबीए1सी जाँच → HbA1c 5.7% से 6.4%"
+  },
+  {
+   "h": "th_a1c_pre",
+   "r": "indicates",
+   "t": "pre",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "An HbA1c of 5.7% to 6.4% indicates prediabetes.",
+   "text_hi": "HbA1c 5.7% से 6.4% → पूर्व-मधुमेह"
+  },
+  {
+   "h": "fpg",
+   "r": "hasThreshold",
+   "t": "th_fpg_dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Guideline cut-off for the fasting plasma glucose test: fasting plasma glucose of 126 mg/dL (7.0 mmol/L) or higher.",
+   "text_hi": "खाली पेट प्लाज़्मा ग्लूकोज़ जाँच → खाली पेट शुगर 126 mg/dL (7.0 mmol/L) या अधिक"
+  },
+  {
+   "h": "th_fpg_dm",
+   "r": "indicates",
+   "t": "dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "A fasting plasma glucose of 126 mg/dL (7.0 mmol/L) or higher indicates diabetes.",
+   "text_hi": "खाली पेट शुगर 126 mg/dL (7.0 mmol/L) या अधिक → मधुमेह"
+  },
+  {
+   "h": "fpg",
+   "r": "hasThreshold",
+   "t": "th_fpg_pre",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Guideline cut-off for the fasting plasma glucose test: fasting plasma glucose of 100 to 125 mg/dL (5.6 to 6.9 mmol/L).",
+   "text_hi": "खाली पेट प्लाज़्मा ग्लूकोज़ जाँच → खाली पेट शुगर 100 से 125 mg/dL"
+  },
+  {
+   "h": "th_fpg_pre",
+   "r": "indicates",
+   "t": "pre",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "A fasting plasma glucose of 100 to 125 mg/dL (5.6 to 6.9 mmol/L) indicates prediabetes.",
+   "text_hi": "खाली पेट शुगर 100 से 125 mg/dL → पूर्व-मधुमेह"
+  },
+  {
+   "h": "ogtt",
+   "r": "hasThreshold",
+   "t": "th_ogtt_dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Guideline cut-off for the oral glucose tolerance test: 2-hour plasma glucose of 200 mg/dL (11.1 mmol/L) or higher during a 75-g OGTT.",
+   "text_hi": "मौखिक ग्लूकोज़ सहनशीलता जाँच → OGTT में 2 घंटे की शुगर 200 mg/dL या अधिक"
+  },
+  {
+   "h": "th_ogtt_dm",
+   "r": "indicates",
+   "t": "dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "A 2-hour plasma glucose of 200 mg/dL (11.1 mmol/L) or higher during a 75-g OGTT indicates diabetes.",
+   "text_hi": "OGTT में 2 घंटे की शुगर 200 mg/dL या अधिक → मधुमेह"
+  },
+  {
+   "h": "ogtt",
+   "r": "hasThreshold",
+   "t": "th_ogtt_pre",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Guideline cut-off for the oral glucose tolerance test: 2-hour plasma glucose of 140 to 199 mg/dL (7.8 to 11.0 mmol/L) during a 75-g OGTT.",
+   "text_hi": "मौखिक ग्लूकोज़ सहनशीलता जाँच → OGTT में 2 घंटे की शुगर 140 से 199 mg/dL"
+  },
+  {
+   "h": "th_ogtt_pre",
+   "r": "indicates",
+   "t": "pre",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "A 2-hour plasma glucose of 140 to 199 mg/dL (7.8 to 11.0 mmol/L) during a 75-g OGTT indicates prediabetes.",
+   "text_hi": "OGTT में 2 घंटे की शुगर 140 से 199 mg/dL → पूर्व-मधुमेह"
+  },
+  {
+   "h": "rpg",
+   "r": "hasThreshold",
+   "t": "th_rpg_dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Guideline cut-off for the random plasma glucose test: random plasma glucose of 200 mg/dL (11.1 mmol/L) or higher with classic symptoms.",
+   "text_hi": "किसी भी समय की शुगर जाँच → लक्षणों के साथ किसी भी समय की शुगर 200 mg/dL या अधिक"
+  },
+  {
+   "h": "th_rpg_dm",
+   "r": "indicates",
+   "t": "dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "A random plasma glucose of 200 mg/dL (11.1 mmol/L) or higher with classic symptoms indicates diabetes.",
+   "text_hi": "लक्षणों के साथ किसी भी समय की शुगर 200 mg/dL या अधिक → मधुमेह"
+  },
+  {
+   "h": "rpg",
+   "r": "hasThreshold",
+   "t": "th_hypo1",
+   "sources": [
+    "ADA26-S6"
+   ],
+   "reviewed": false,
+   "text_en": "Glucose below 70 mg/dL (3.9 mmol/L) is level 1 hypoglycemia.",
+   "text_hi": "किसी भी समय की शुगर जाँच → 70 mg/dL से कम शुगर (स्तर 1 हाइपोग्लाइसीमिया)"
+  },
+  {
+   "h": "th_hypo1",
+   "r": "indicates",
+   "t": "hypo",
+   "sources": [
+    "ADA26-S6"
+   ],
+   "reviewed": false,
+   "text_en": "Glucose below 70 mg/dL (3.9 mmol/L) is level 1 hypoglycemia.",
+   "text_hi": "70 mg/dL से कम शुगर (स्तर 1 हाइपोग्लाइसीमिया) → हाइपोग्लाइसीमिया"
+  },
+  {
+   "h": "rpg",
+   "r": "hasThreshold",
+   "t": "th_hypo2",
+   "sources": [
+    "ADA26-S6"
+   ],
+   "reviewed": false,
+   "text_en": "Glucose below 54 mg/dL (3.0 mmol/L) is level 2 hypoglycemia.",
+   "text_hi": "किसी भी समय की शुगर जाँच → 54 mg/dL से कम शुगर (स्तर 2 हाइपोग्लाइसीमिया)"
+  },
+  {
+   "h": "th_hypo2",
+   "r": "indicates",
+   "t": "hypo",
+   "sources": [
+    "ADA26-S6"
+   ],
+   "reviewed": false,
+   "text_en": "Glucose below 54 mg/dL (3.0 mmol/L) is level 2 hypoglycemia.",
+   "text_hi": "54 mg/dL से कम शुगर (स्तर 2 हाइपोग्लाइसीमिया) → हाइपोग्लाइसीमिया"
+  },
+  {
+   "h": "a1c",
+   "r": "hasThreshold",
+   "t": "th_a1c_goal",
+   "sources": [
+    "ADA26-S6"
+   ],
+   "reviewed": false,
+   "text_en": "An HbA1c goal below 7% is appropriate for many nonpregnant adults with diabetes.",
+   "text_hi": "एचबीए1सी जाँच → कई वयस्कों के लिए HbA1c लक्ष्य 7% से कम"
+  },
+  {
+   "h": "th_a1c_goal",
+   "r": "goal",
+   "t": "dm",
+   "sources": [
+    "ADA26-S6"
+   ],
+   "reviewed": false,
+   "text_en": "An HbA1c goal below 7% is appropriate for many nonpregnant adults with diabetes.",
+   "text_hi": "कई वयस्कों के लिए HbA1c लक्ष्य 7% से कम → मधुमेह"
+  },
+  {
+   "h": "activity",
+   "r": "reducesRiskOf",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S3",
+    "ADA26-S5"
+   ],
+   "reviewed": false,
+   "text_en": "At least 150 minutes per week of moderate-intensity physical activity, such as brisk walking, is recommended.",
+   "text_hi": "शारीरिक गतिविधि → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "wtloss_i",
+   "r": "reducesProgressionOf",
+   "t": "pre",
+   "sources": [
+    "ADA26-S3"
+   ],
+   "reviewed": false,
+   "text_en": "In people with prediabetes and overweight, losing about 7% of body weight through a structured lifestyle program lowers the risk of type 2 diabetes.",
+   "text_hi": "वज़न कम करना → पूर्व-मधुमेह"
+  },
+  {
+   "h": "diet",
+   "r": "reducesRiskOf",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S3",
+    "ADA26-S5"
+   ],
+   "reviewed": false,
+   "text_en": "Healthy eating pattern lowers the risk of type 2 diabetes.",
+   "text_hi": "संतुलित आहार → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "activity",
+   "r": "reducesProgressionOf",
+   "t": "pre",
+   "sources": [
+    "ADA26-S3"
+   ],
+   "reviewed": false,
+   "text_en": "Physical activity can slow progression of prediabetes.",
+   "text_hi": "शारीरिक गतिविधि → पूर्व-मधुमेह"
+  },
+  {
+   "h": "smoking",
+   "r": "worsens",
+   "t": "cvd",
+   "sources": [
+    "ADA26-S5"
+   ],
+   "reviewed": false,
+   "text_en": "People with diabetes are advised not to use tobacco.",
+   "text_hi": "तंबाकू सेवन → हृदय रोग और स्ट्रोक"
+  },
+  {
+   "h": "dsmes",
+   "r": "improves",
+   "t": "dm",
+   "sources": [
+    "ADA26-S5"
+   ],
+   "reviewed": false,
+   "text_en": "All people with diabetes should take part in diabetes self-management education and support.",
+   "text_hi": "मधुमेह स्व-प्रबंधन शिक्षा → मधुमेह"
+  },
+  {
+   "h": "retino",
+   "r": "detectedBy",
+   "t": "eyeexam",
+   "sources": [
+    "ADA26-S12"
+   ],
+   "reviewed": false,
+   "text_en": "People with type 2 diabetes should have a dilated eye examination at diagnosis and then regularly, at least every 1-2 years if no retinopathy is found.",
+   "text_hi": "डायबिटिक रेटिनोपैथी → आँखों की विस्तृत जाँच"
+  },
+  {
+   "h": "ckd",
+   "r": "detectedBy",
+   "t": "uacr",
+   "sources": [
+    "ADA26-S11"
+   ],
+   "reviewed": false,
+   "text_en": "Urine albumin and estimated glomerular filtration rate (eGFR) should be checked at least once a year.",
+   "text_hi": "मधुमेह जनित गुर्दा रोग → पेशाब में एल्ब्यूमिन और ईजीएफआर जाँच"
+  },
+  {
+   "h": "footulcer",
+   "r": "preventedBy",
+   "t": "footexam",
+   "sources": [
+    "ADA26-S12"
+   ],
+   "reviewed": false,
+   "text_en": "A comprehensive foot examination is recommended at least once a year.",
+   "text_hi": "मधुमेह से पैर का घाव → पैरों की जाँच"
+  },
+  {
+   "h": "neuro",
+   "r": "detectedBy",
+   "t": "footexam",
+   "sources": [
+    "ADA26-S12"
+   ],
+   "reviewed": false,
+   "text_en": "Diabetic neuropathy is detected by foot examination.",
+   "text_hi": "डायबिटिक न्यूरोपैथी → पैरों की जाँच"
+  },
+  {
+   "h": "dm",
+   "r": "urgentSign",
+   "t": "rf_hypo",
+   "sources": [
+    "ADA26-S6"
+   ],
+   "reviewed": false,
+   "text_en": "Shakiness, sweating and confusion can be signs of low blood sugar and need prompt treatment.",
+   "text_hi": "मधुमेह → कम शुगर के लक्षण (काँपना, पसीना, भ्रम)"
+  },
+  {
+   "h": "dm",
+   "r": "urgentSign",
+   "t": "rf_severe_hypo",
+   "sources": [
+    "ADA26-S6"
+   ],
+   "reviewed": false,
+   "text_en": "Severe hypoglycemia with confusion or unconsciousness requiring another person's help is an emergency.",
+   "text_hi": "मधुमेह → गंभीर हाइपोग्लाइसीमिया"
+  },
+  {
+   "h": "t1dm",
+   "r": "urgentSign",
+   "t": "rf_dka",
+   "sources": [
+    "ADA26-S6"
+   ],
+   "reviewed": false,
+   "text_en": "Vomiting, abdominal pain and rapid breathing with high blood sugar can signal diabetic ketoacidosis, an emergency.",
+   "text_hi": "टाइप 1 मधुमेह → डीकेए के लक्षण (उल्टी, पेट दर्द, तेज़ साँस)"
+  },
+  {
+   "h": "dm",
+   "r": "urgentSign",
+   "t": "rf_foot",
+   "sources": [
+    "ADA26-S12"
+   ],
+   "reviewed": false,
+   "text_en": "A foot wound that is not healing or looks infected needs prompt medical attention.",
+   "text_hi": "मधुमेह → पैर का संक्रमित या न भरने वाला घाव"
+  },
+  {
+   "h": "hypo",
+   "r": "occursIn",
+   "t": "dm",
+   "sources": [
+    "ADA26-S6"
+   ],
+   "reviewed": false,
+   "text_en": "Low blood sugar (hypoglycemia) can occur in people with diabetes, especially those using insulin or certain other glucose-lowering medicines.",
+   "text_hi": "हाइपोग्लाइसीमिया → मधुमेह"
+  },
+  {
+   "h": "preg",
+   "r": "modifiesAdviceFor",
+   "t": "dm",
+   "sources": [
+    "ADA26-S15"
+   ],
+   "reviewed": false,
+   "text_en": "Pregnant people changes advice for diabetes.",
+   "text_hi": "गर्भवती महिलाएँ → मधुमेह"
+  },
+  {
+   "h": "adults",
+   "r": "screeningRecommended",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "Testing for prediabetes and type 2 diabetes is recommended for all adults starting at age 35, and earlier for adults with overweight or obesity and one or more risk factors; if results are normal, testing is repeated at least every 3 years.",
+   "text_hi": "वयस्क → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "asian_adults",
+   "r": "screeningRecommended",
+   "t": "t2dm",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "For Asian American individuals, testing is recommended at a lower body mass index cut-off of 23 kg/m2 rather than 25 kg/m2.",
+   "text_hi": "एशियाई वयस्क → टाइप 2 मधुमेह"
+  },
+  {
+   "h": "pre",
+   "r": "monitoredBy",
+   "t": "a1c",
+   "sources": [
+    "ADA26-S2"
+   ],
+   "reviewed": false,
+   "text_en": "People with prediabetes should be tested at least once a year.",
+   "text_hi": "पूर्व-मधुमेह → एचबीए1सी जाँच"
+  },
+  {
+   "h": "htn",
+   "r": "worsens",
+   "t": "cvd",
+   "sources": [
+    "ADA26-S10"
+   ],
+   "reviewed": false,
+   "text_en": "For many people with diabetes the blood pressure goal is below 130/80 mmHg.",
+   "text_hi": "उच्च रक्तचाप → हृदय रोग और स्ट्रोक"
+  }
+ ],
+ "thresholds": {
+  "th_a1c_dm": {
+   "test": "a1c",
+   "cond": "dm",
+   "text_en": "HbA1c of 6.5% or higher",
+   "text_hi": "HbA1c 6.5% या उससे अधिक",
+   "values": [
+    6.5,
+    48
+   ],
+   "unit": "% (48 mmol/mol)",
+   "rel": "indicates"
+  },
+  "th_a1c_pre": {
+   "test": "a1c",
+   "cond": "pre",
+   "text_en": "HbA1c of 5.7% to 6.4%",
+   "text_hi": "HbA1c 5.7% से 6.4%",
+   "values": [
+    5.7,
+    6.4,
+    39,
+    47
+   ],
+   "unit": "% (39-47 mmol/mol)",
+   "rel": "indicates"
+  },
+  "th_fpg_dm": {
+   "test": "fpg",
+   "cond": "dm",
+   "text_en": "fasting plasma glucose of 126 mg/dL (7.0 mmol/L) or higher",
+   "text_hi": "खाली पेट शुगर 126 mg/dL (7.0 mmol/L) या अधिक",
+   "values": [
+    126,
+    7.0
+   ],
+   "unit": "mg/dL",
+   "rel": "indicates"
+  },
+  "th_fpg_pre": {
+   "test": "fpg",
+   "cond": "pre",
+   "text_en": "fasting plasma glucose of 100 to 125 mg/dL (5.6 to 6.9 mmol/L)",
+   "text_hi": "खाली पेट शुगर 100 से 125 mg/dL",
+   "values": [
+    100,
+    125,
+    5.6,
+    6.9
+   ],
+   "unit": "mg/dL",
+   "rel": "indicates"
+  },
+  "th_ogtt_dm": {
+   "test": "ogtt",
+   "cond": "dm",
+   "text_en": "2-hour plasma glucose of 200 mg/dL (11.1 mmol/L) or higher during a 75-g OGTT",
+   "text_hi": "OGTT में 2 घंटे की शुगर 200 mg/dL या अधिक",
+   "values": [
+    200,
+    11.1,
+    75,
+    2
+   ],
+   "unit": "mg/dL",
+   "rel": "indicates"
+  },
+  "th_ogtt_pre": {
+   "test": "ogtt",
+   "cond": "pre",
+   "text_en": "2-hour plasma glucose of 140 to 199 mg/dL (7.8 to 11.0 mmol/L) during a 75-g OGTT",
+   "text_hi": "OGTT में 2 घंटे की शुगर 140 से 199 mg/dL",
+   "values": [
+    140,
+    199,
+    7.8,
+    11.0,
+    75,
+    2
+   ],
+   "unit": "mg/dL",
+   "rel": "indicates"
+  },
+  "th_rpg_dm": {
+   "test": "rpg",
+   "cond": "dm",
+   "text_en": "random plasma glucose of 200 mg/dL (11.1 mmol/L) or higher with classic symptoms",
+   "text_hi": "लक्षणों के साथ किसी भी समय की शुगर 200 mg/dL या अधिक",
+   "values": [
+    200,
+    11.1
+   ],
+   "unit": "mg/dL",
+   "rel": "indicates"
+  },
+  "th_hypo1": {
+   "test": "rpg",
+   "cond": "hypo",
+   "text_en": "glucose below 70 mg/dL (3.9 mmol/L) is level 1 hypoglycemia",
+   "text_hi": "70 mg/dL से कम शुगर (स्तर 1 हाइपोग्लाइसीमिया)",
+   "values": [
+    70,
+    3.9,
+    54,
+    1
+   ],
+   "unit": "mg/dL",
+   "rel": "indicates"
+  },
+  "th_hypo2": {
+   "test": "rpg",
+   "cond": "hypo",
+   "text_en": "glucose below 54 mg/dL (3.0 mmol/L) is level 2 hypoglycemia",
+   "text_hi": "54 mg/dL से कम शुगर (स्तर 2 हाइपोग्लाइसीमिया)",
+   "values": [
+    54,
+    3.0,
+    2
+   ],
+   "unit": "mg/dL",
+   "rel": "indicates"
+  },
+  "th_a1c_goal": {
+   "test": "a1c",
+   "cond": "dm",
+   "text_en": "an HbA1c goal below 7% is appropriate for many nonpregnant adults with diabetes",
+   "text_hi": "कई वयस्कों के लिए HbA1c लक्ष्य 7% से कम",
+   "values": [
+    7
+   ],
+   "unit": "%",
+   "rel": "goal"
+  }
+ }
+}
